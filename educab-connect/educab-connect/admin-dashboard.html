@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View data analytics dashboard | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">EduCab Connect</span>
+    <div class="right">
+      <span class="role">Administrator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="nav"><a href="admin-dashboard.html" class="active">View data analytics dashboard</a><a href="admin-progress.html" class="">Monitor scholar progress</a><a href="admin-reports.html" class="">Generate reports</a></nav>
+    <main>
+      <h2>View data analytics dashboard</h2>
+      <div class="notice">The at-risk analysis runs automatically when this dashboard opens. Last run: today. <button class="link" type="button">Run again</button></div>
+      <div class="grid">
+        <div class="stat"><div class="label">Total scholars</div><div class="value">8</div></div>
+        <div class="stat"><div class="label">Active grants</div><div class="value">6</div></div>
+        <div class="stat bad"><div class="label">High risk</div><div class="value">3</div></div>
+        <div class="stat"><div class="label">Pending documents</div><div class="value">3</div></div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="card"><h3>Scholars by risk level</h3><div class="bars"><div class="bar-row"><span>Low</span><div class="bar-track"><div class="bar-fill low" style="width:100%"></div></div><strong>3</strong></div><div class="bar-row"><span>Medium</span><div class="bar-track"><div class="bar-fill medium" style="width:67%"></div></div><strong>2</strong></div><div class="bar-row"><span>High</span><div class="bar-track"><div class="bar-fill high" style="width:100%"></div></div><strong>3</strong></div></div></div>
+        <div class="card"><h3>At-risk scholars by barangay</h3><div class="bars"><div class="bar-row"><span>Banlic</span><div class="bar-track"><div class="bar-fill " style="width:100%;background:var(--brand)"></div></div><strong>1</strong></div><div class="bar-row"><span>Gulod</span><div class="bar-track"><div class="bar-fill " style="width:100%;background:var(--brand)"></div></div><strong>1</strong></div><div class="bar-row"><span>Marinig</span><div class="bar-track"><div class="bar-fill " style="width:100%;background:var(--brand)"></div></div><strong>1</strong></div><div class="bar-row"><span>Niugan</span><div class="bar-track"><div class="bar-fill " style="width:100%;background:var(--brand)"></div></div><strong>1</strong></div><div class="bar-row"><span>Pulo</span><div class="bar-track"><div class="bar-fill " style="width:100%;background:var(--brand)"></div></div><strong>1</strong></div></div></div>
+      </div>
+      <div class="card">
+        <h3>Scholars needing attention</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Scholar</th><th>School</th><th>Risk</th><th>Warning signs</th></tr></thead>
+          <tbody><tr><td>Carla Mendoza</td><td>Sample College</td><td><span class="badge bad">High</span></td><td>Grades dropped sharply, 2 requirements missing, Inactive for 20 days</td></tr><tr><td>Dante Ramos</td><td>Sample College</td><td><span class="badge bad">High</span></td><td>Grades dropped sharply, 2 requirements missing, Inactive for 35 days</td></tr><tr><td>Juan Dela Cruz</td><td>University of Cabuyao</td><td><span class="badge warn">Medium</span></td><td>Grades are declining, 1 requirement missing</td></tr><tr><td>Felix Navarro</td><td>University of Cabuyao</td><td><span class="badge warn">Medium</span></td><td>Grades are declining, Inactive for 16 days</td></tr><tr><td>Gina Flores</td><td>Sample College</td><td><span class="badge bad">High</span></td><td>Grades dropped sharply, 3 requirements missing, Inactive for 42 days</td></tr></tbody>
+        </table></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

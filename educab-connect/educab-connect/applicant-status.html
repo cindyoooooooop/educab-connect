@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor application status | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">EduCab Connect</span>
+    <div class="right">
+      <span class="role">Applicant</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="nav"><a href="applicant-eligibility.html" class="">Check eligibility</a><a href="applicant-registration.html" class="">Submit registration requirements</a><a href="applicant-renewal.html" class="">Submit renewal requirements</a><a href="applicant-status.html" class="active">Monitor application status</a><a href="applicant-alerts.html" class="">Receive alert notices</a></nav>
+    <main>
+      <h2>Monitor application status</h2>
+      <div class="grid">
+        <div class="stat"><div class="label">Application status</div><div class="value" style="font-size:20px"><span class="badge warn">Under review</span></div></div>
+        <div class="stat"><div class="label">Requirements submitted</div><div class="value">2 of 4</div></div>
+        <div class="stat"><div class="label">Requirements verified</div><div class="value">1 of 4</div></div>
+      </div>
+      <div class="card">
+        <div class="steps"><div class="step done"><div class="dot">✓</div>Registered</div><div class="step done"><div class="dot">✓</div>Submitted</div><div class="step now"><div class="dot">3</div>Under review</div><div class="step "><div class="dot">4</div>Verified</div></div>
+      </div>
+      <div class="card table-wrap">
+        <h3>Your documents</h3>
+        <table>
+          <thead><tr><th>Document</th><th>File</th><th>Status</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Certificate of Registration</td><td>cor.pdf</td><td><span class="badge good">Verified</span></td><td></td></tr>
+            <tr><td>Report card</td><td>report-card.pdf</td><td><span class="badge warn">Pending</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
