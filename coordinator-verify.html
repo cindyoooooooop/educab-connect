@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify documents | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">EduCab Connect</span>
+    <div class="right">
+      <span class="role">Coordinator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="nav"><a href="coordinator-verify.html" class="active">Verify documents</a><a href="coordinator-records.html" class="">Update scholar records</a><a href="coordinator-progress.html" class="">Monitor scholar progress</a></nav>
+    <main>
+      <h2>Verify documents</h2>
+      <div class="filters"><select><option>Pending</option><option>All documents</option><option>Verified</option><option>Rejected</option></select></div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Applicant</th><th>Document</th><th>Type</th><th>File</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Maria Santos</td><td>Report card</td><td>Registration</td><td>report-card.pdf</td><td><span class="badge warn">Pending</span></td><td class="actions"><button class="btn good small" type="button">Verify</button><button class="btn bad small" type="button">Reject</button></td></tr>
+            <tr><td>Liza Cruz</td><td>Valid ID</td><td>Registration</td><td>id.jpg</td><td><span class="badge warn">Pending</span></td><td class="actions"><button class="btn good small" type="button">Verify</button><button class="btn bad small" type="button">Reject</button></td></tr>
+            <tr><td>Mark Aquino</td><td>Barangay certificate</td><td>Registration</td><td>barangay.pdf</td><td><span class="badge warn">Pending</span></td><td class="actions"><button class="btn good small" type="button">Verify</button><button class="btn bad small" type="button">Reject</button></td></tr>
+            <tr><td>Juan Dela Cruz</td><td>Latest grades</td><td>Renewal</td><td>grades.jpg</td><td><span class="badge bad">Rejected</span><br><small>Name on the file does not match the account.</small></td><td class="actions"><button class="btn good small" type="button">Verify</button><button class="btn bad small" type="button">Reject</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
