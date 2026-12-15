@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log In | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-tag">City of Cabuyao • I.H.E.L.P. Education</span>
+        <div class="brand" style="font-size: 22px;">EduCab Connect</div>
+        <small>Scholarship Management &amp; Early-Alert Portal</small>
+      </div>
+
+      <h2>Log in</h2>
+      <p>Sign in with your account role to open the corresponding workspace.</p>
+
+      <div id="loginError" class="auth-error">Please enter your email/ID, password, and select a role.</div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect" required>
+            <option value="">Select role...</option>
+            <option value="applicant-eligibility.html">New applicant</option>
+            <option value="applicant-renewal.html">Returning scholar</option>
+            <option value="coordinator-verify.html">Coordinator</option>
+            <option value="admin-dashboard.html">Administrator</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loginEmail">Email or Scholar ID</label>
+          <input id="loginEmail" type="text" placeholder="name@email.com or EC-2026-00128" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+        </div>
+
+        <button class="btn" type="submit" style="width: 100%;">Log in</button>
+      </form>
+
+      <div class="auth-hint">
+        New here? <a href="register.html" style="color: var(--brand-dark); font-weight: 600;">Register account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const target = document.getElementById('roleSelect').value;
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const errorEl = document.getElementById('loginError');
+
+      if (!target || !email || !pass) {
+        errorEl.classList.add('show');
+        return;
+      }
+      errorEl.classList.remove('show');
+      window.location.href = target;
+    });
+  </script>
+</body>
+</html>

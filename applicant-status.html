@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Application Status | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">EduCab Connect</span>
+      <span class="brand-sub">City of Cabuyao Scholarship Portal</span>
+    </div>
+    <div class="right">
+      <span class="role">Applicant / Scholar</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="nav">
+      <div class="nav-label">Applicant / Scholar Menu</div>
+      <a href="applicant-eligibility.html">Check eligibility</a>
+      <a href="applicant-registration.html">Submit registration requirements</a>
+      <a href="applicant-renewal.html">Submit renewal requirements</a>
+      <a href="applicant-status.html" class="active">Monitor application status</a>
+      <a href="applicant-alerts.html">Receive alert notices</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h2>Monitor Application Status</h2>
+          <p>Track document verification progress and coordinator evaluation updates.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="stat warn">
+          <div class="label">Current Status</div>
+          <div class="value" style="font-size: 20px; margin-top: 4px;"><span class="badge warn">Under review</span></div>
+          <div class="meta">Ref: EC-2026-00128</div>
+        </div>
+        <div class="stat">
+          <div class="label">Submitted</div>
+          <div class="value">2 / 4</div>
+          <div class="meta">Requirements uploaded</div>
+        </div>
+        <div class="stat">
+          <div class="label">Verified</div>
+          <div class="value">1 / 4</div>
+          <div class="meta">Confirmed by coordinator</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="steps">
+          <div class="step done"><div class="dot">✓</div>Account Created</div>
+          <div class="step done"><div class="dot">✓</div>Requirements Uploaded</div>
+          <div class="step now"><div class="dot">3</div>Coordinator Review</div>
+          <div class="step"><div class="dot">4</div>Approved / Active</div>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <h3>Uploaded Documents</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>File</th>
+              <th>Status</th>
+              <th>Coordinator Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Certificate of Registration</td>
+              <td>cor_2026_1st.pdf</td>
+              <td><span class="badge good">Verified</span></td>
+              <td>Matches enrolled Laguna institution record</td>
+            </tr>
+            <tr>
+              <td>Academic Record / Grades</td>
+              <td>grades_record.pdf</td>
+              <td><span class="badge warn">Pending</span></td>
+              <td>Awaiting coordinator verification</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Analytics Dashboard | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">EduCab Connect</span>
+      <span class="brand-sub">City of Cabuyao Scholarship Portal</span>
+    </div>
+    <div class="right">
+      <span class="role">Administrator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="nav">
+      <div class="nav-label">Administrator Menu</div>
+      <a href="admin-dashboard.html" class="active">Data analytics dashboard</a>
+      <a href="admin-progress.html">Monitor scholar progress</a>
+      <a href="admin-reports.html">Generate reports</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h2>Data Analytics &amp; Early-Alert Dashboard</h2>
+          <p>Program health, retention signals, and risk indicators for Cabuyeño scholars across Laguna institutions.</p>
+        </div>
+        <button class="btn ghost small" type="button" disabled>Run at-risk analysis</button>
+      </div>
+
+      <div class="notice">
+        <strong>Early-Alert Rule Engine:</strong> Evaluates term grade shifts, missing renewal/registration files, and portal inactivity. Last evaluated: A.Y. 2026–2027 (1st Semester).
+      </div>
+
+      <div class="grid">
+        <div class="stat">
+          <div class="label">Total Active Scholars</div>
+          <div class="value">10,284</div>
+          <div class="meta">Across 18 Cabuyao barangays</div>
+        </div>
+        <div class="stat">
+          <div class="label">Term Retention Rate</div>
+          <div class="value">92.4%</div>
+          <div class="meta">+1.8% vs. prior semester</div>
+        </div>
+        <div class="stat warn">
+          <div class="label">Medium Risk</div>
+          <div class="value">824</div>
+          <div class="meta">8.0% • Needs monitoring</div>
+        </div>
+        <div class="stat bad">
+          <div class="label">High Risk</div>
+          <div class="value">324</div>
+          <div class="meta">3.2% • Priority intervention</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Risk Level Distribution</h3>
+          <p>Breakdown of evaluated scholars by early-alert severity.</p>
+          <div class="bars">
+            <div class="bar-row">
+              <span>Low Risk (9,136)</span>
+              <div class="bar-track"><div class="bar-fill low" style="width: 88.8%;"></div></div>
+              <strong>88.8%</strong>
+            </div>
+            <div class="bar-row">
+              <span>Medium Risk (824)</span>
+              <div class="bar-track"><div class="bar-fill medium" style="width: 18%;"></div></div>
+              <strong>8.0%</strong>
+            </div>
+            <div class="bar-row">
+              <span>High Risk (324)</span>
+              <div class="bar-track"><div class="bar-fill high" style="width: 9%;"></div></div>
+              <strong>3.2%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>High-Risk Scholars by Laguna School</h3>
+          <p>Distribution across partner and external institutions in Laguna.</p>
+          <div class="bars">
+            <div class="bar-row">
+              <span>University of Cabuyao</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 78%;"></div></div>
+              <strong>126</strong>
+            </div>
+            <div class="bar-row">
+              <span>LSPU (Los Baños / Sta. Cruz)</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 46%;"></div></div>
+              <strong>74</strong>
+            </div>
+            <div class="bar-row">
+              <span>PUP Biñan / Sta. Rosa</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 34%;"></div></div>
+              <strong>55</strong>
+            </div>
+            <div class="bar-row">
+              <span>UPLB / Mapúa MCL / NU</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 40%;"></div></div>
+              <strong>69</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Early-Alert Triggers (Current Term)</h3>
+          <p>Primary risk factors detected before grant renewal cutoff.</p>
+          <div class="bars">
+            <div class="bar-row">
+              <span>Grade Drop</span>
+              <div class="bar-track"><div class="bar-fill high" style="width: 72%;"></div></div>
+              <strong>482</strong>
+            </div>
+            <div class="bar-row">
+              <span>Missing Documents</span>
+              <div class="bar-track"><div class="bar-fill medium" style="width: 58%;"></div></div>
+              <strong>389</strong>
+            </div>
+            <div class="bar-row">
+              <span>Portal Inactivity (15d+)</span>
+              <div class="bar-track"><div class="bar-fill medium" style="width: 41%;"></div></div>
+              <strong>277</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Top Barangays with Flagged Scholars</h3>
+          <p>Sample early-alert counts across Cabuyao barangays.</p>
+          <div class="bars">
+            <div class="bar-row">
+              <span>Mamatid</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 85%;"></div></div>
+              <strong>194</strong>
+            </div>
+            <div class="bar-row">
+              <span>Marinig</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 70%;"></div></div>
+              <strong>160</strong>
+            </div>
+            <div class="bar-row">
+              <span>Niugan</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 62%;"></div></div>
+              <strong>142</strong>
+            </div>
+            <div class="bar-row">
+              <span>Pulo &amp; Banay-Banay</span>
+              <div class="bar-track"><div class="bar-fill brand" style="width: 76%;"></div></div>
+              <strong>174</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Priority Scholars Needing Attention</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scholar</th>
+                <th>Barangay</th>
+                <th>School (Laguna)</th>
+                <th>Risk Level</th>
+                <th>Detected Signals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Carla Mendoza</strong><br><small>EC-S-00412</small></td>
+                <td>Niugan</td>
+                <td>Mapúa Malayan Colleges Laguna</td>
+                <td><span class="badge bad">High</span></td>
+                <td>Sharp grade drop (90 → 86 → 80), 2 missing requirements, inactive for 20 days</td>
+              </tr>
+              <tr>
+                <td><strong>Dante Ramos</strong><br><small>EC-S-00519</small></td>
+                <td>Pulo</td>
+                <td>Laguna State Polytechnic University - Los Baños</td>
+                <td><span class="badge bad">High</span></td>
+                <td>Grade decline (84 → 79 → 75), 2 missing requirements, inactive for 35 days</td>
+              </tr>
+              <tr>
+                <td><strong>Gina Flores</strong><br><small>EC-S-00688</small></td>
+                <td>Gulod</td>
+                <td>Polytechnic University of the Philippines - Biñan</td>
+                <td><span class="badge bad">High</span></td>
+                <td>Sharp grade drop (82 → 78 → 72), 3 missing requirements, inactive for 42 days</td>
+              </tr>
+              <tr>
+                <td><strong>Juan Dela Cruz</strong><br><small>EC-S-00731</small></td>
+                <td>Banlic</td>
+                <td>University of Cabuyao (PnC)</td>
+                <td><span class="badge warn">Medium</span></td>
+                <td>Gradual grade decline (89 → 87 → 85), 1 renewal document pending</td>
+              </tr>
+              <tr>
+                <td><strong>Felix Navarro</strong><br><small>EC-S-00804</small></td>
+                <td>Marinig</td>
+                <td>National University (NU) Laguna</td>
+                <td><span class="badge warn">Medium</span></td>
+                <td>Slight grade dip (87 → 87 → 86), inactive for 16 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

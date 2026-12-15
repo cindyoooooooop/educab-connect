@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update Scholar Records | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">EduCab Connect</span>
+      <span class="brand-sub">City of Cabuyao Scholarship Portal</span>
+    </div>
+    <div class="right">
+      <span class="role">Coordinator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="nav">
+      <div class="nav-label">Coordinator Menu</div>
+      <a href="coordinator-verify.html">Verify documents</a>
+      <a href="coordinator-records.html" class="active">Update scholar records</a>
+      <a href="coordinator-progress.html">Monitor scholar progress</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h2>Update Scholar Records</h2>
+          <p>Record latest term grades, update grant standing, and log compliance or inactivity metrics.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form onsubmit="return false;">
+          <div class="field">
+            <label for="scholarSelect">Scholar (Cabuyao Resident • Laguna School)</label>
+            <select id="scholarSelect" disabled>
+              <option>Juan Dela Cruz — Banlic • University of Cabuyao (PnC)</option>
+              <option>Ana Lopez — Mamatid • University of Cabuyao (PnC)</option>
+              <option>Ben Torres — Banlic • University of Cabuyao (PnC)</option>
+              <option>Carla Mendoza — Niugan • Mapúa Malayan Colleges Laguna</option>
+              <option>Dante Ramos — Pulo • Laguna State Polytechnic University - Los Baños</option>
+              <option>Elena Bautista — Sala • University of the Philippines Los Baños</option>
+              <option>Felix Navarro — Marinig • National University (NU) Laguna</option>
+              <option>Gina Flores — Gulod • Polytechnic University of the Philippines - Biñan</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="latestGrade">Latest term grade (%)</label>
+              <input id="latestGrade" type="number" placeholder="e.g. 87" disabled>
+            </div>
+            <div class="field">
+              <label for="grantStatus">Grant status</label>
+              <select id="grantStatus" disabled>
+                <option>Active</option>
+                <option>On probation</option>
+                <option>Lost grant</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="missingReq">Missing requirements</label>
+              <input id="missingReq" type="number" value="1" disabled>
+            </div>
+            <div class="field">
+              <label for="daysInactive">Days inactive</label>
+              <input id="daysInactive" type="number" value="6" disabled>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="coordNotes">Coordinator notes</label>
+            <textarea id="coordNotes" rows="2" placeholder="Add verification or academic follow-up remarks..." disabled></textarea>
+          </div>
+
+          <p><small>Recorded grades by term: 89 → 87 → 85</small></p>
+          <button class="btn" type="button" disabled>Save record</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

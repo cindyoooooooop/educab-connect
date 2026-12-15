@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Documents | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">EduCab Connect</span>
+      <span class="brand-sub">City of Cabuyao Scholarship Portal</span>
+    </div>
+    <div class="right">
+      <span class="role">Coordinator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="nav">
+      <div class="nav-label">Coordinator Menu</div>
+      <a href="coordinator-verify.html" class="active">Verify documents</a>
+      <a href="coordinator-records.html">Update scholar records</a>
+      <a href="coordinator-progress.html">Monitor scholar progress</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h2>Verify Documents</h2>
+          <p>Review submitted registration and renewal files from applicants and scholars.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select disabled>
+          <option>Pending review</option>
+          <option>All documents</option>
+          <option>Verified</option>
+          <option>Rejected</option>
+        </select>
+        <select disabled>
+          <option>All Cabuyao barangays</option>
+          <option>Baclaran</option>
+          <option>Banay-Banay</option>
+          <option>Banlic</option>
+          <option>Bigaa</option>
+          <option>Butong</option>
+          <option>Casile</option>
+          <option>Diezmo</option>
+          <option>Gulod</option>
+          <option>Mamatid</option>
+          <option>Marinig</option>
+          <option>Niugan</option>
+          <option>Pittland</option>
+          <option>Pulo</option>
+          <option>Sala</option>
+          <option>San Isidro</option>
+          <option>Barangay I Poblacion</option>
+          <option>Barangay II Poblacion</option>
+          <option>Barangay III Poblacion</option>
+        </select>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Applicant / Scholar</th>
+              <th>Barangay &amp; School</th>
+              <th>Document</th>
+              <th>Type</th>
+              <th>File</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maria Santos</strong></td>
+              <td>Mamatid • University of Cabuyao (PnC)</td>
+              <td>Academic Record / Report Card</td>
+              <td>Registration</td>
+              <td>report_card.pdf</td>
+              <td><span class="badge warn">Pending</span></td>
+              <td class="actions">
+                <button class="btn good small" type="button" disabled>Verify</button>
+                <button class="btn bad small" type="button" disabled>Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Liza Cruz</strong></td>
+              <td>Banay-Banay • NU Laguna</td>
+              <td>Valid ID</td>
+              <td>Registration</td>
+              <td>id_liza.jpg</td>
+              <td><span class="badge warn">Pending</span></td>
+              <td class="actions">
+                <button class="btn good small" type="button" disabled>Verify</button>
+                <button class="btn bad small" type="button" disabled>Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Mark Aquino</strong></td>
+              <td>Pulo • LSPU - Los Baños</td>
+              <td>Barangay Certificate</td>
+              <td>Registration</td>
+              <td>barangay_cert.pdf</td>
+              <td><span class="badge warn">Pending</span></td>
+              <td class="actions">
+                <button class="btn good small" type="button" disabled>Verify</button>
+                <button class="btn bad small" type="button" disabled>Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Juan Dela Cruz</strong></td>
+              <td>Banlic • University of Cabuyao (PnC)</td>
+              <td>Latest Term Grades</td>
+              <td>Renewal</td>
+              <td>grades_jdc.jpg</td>
+              <td><span class="badge bad">Rejected</span><br><small>Name on document does not match account.</small></td>
+              <td class="actions">
+                <button class="btn good small" type="button" disabled>Verify</button>
+                <button class="btn bad small" type="button" disabled>Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Scholar Progress | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">EduCab Connect</span>
+      <span class="brand-sub">City of Cabuyao Scholarship Portal</span>
+    </div>
+    <div class="right">
+      <span class="role">Coordinator</span>
+      <a class="btn ghost small" href="index.html">Log out</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="nav">
+      <div class="nav-label">Coordinator Menu</div>
+      <a href="coordinator-verify.html">Verify documents</a>
+      <a href="coordinator-records.html">Update scholar records</a>
+      <a href="coordinator-progress.html" class="active">Monitor scholar progress</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h2>Monitor Scholar Progress</h2>
+          <p>Review term grades, missing requirements, and early-alert risk flags for assigned scholars.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filters">
+          <input type="search" placeholder="Search scholar name or ID" disabled>
+          <select disabled>
+            <option>All risk levels</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+          <select disabled>
+            <option>All Cabuyao barangays</option>
+            <option>Baclaran</option>
+            <option>Banay-Banay</option>
+            <option>Banlic</option>
+            <option>Bigaa</option>
+            <option>Butong</option>
+            <option>Casile</option>
+            <option>Diezmo</option>
+            <option>Gulod</option>
+            <option>Mamatid</option>
+            <option>Marinig</option>
+            <option>Niugan</option>
+            <option>Pittland</option>
+            <option>Pulo</option>
+            <option>Sala</option>
+            <option>San Isidro</option>
+            <option>Barangay I Poblacion</option>
+            <option>Barangay II Poblacion</option>
+            <option>Barangay III Poblacion</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scholar</th>
+                <th>School (Laguna)</th>
+                <th>Grades by Term</th>
+                <th>Missing</th>
+                <th>Inactive</th>
+                <th>Grant</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ana Lopez</strong><br><small>Mamatid</small></td>
+                <td>University of Cabuyao (PnC)</td>
+                <td>92 → 91 → 90</td>
+                <td>0</td>
+                <td>2 days</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge good">Low</span><br><small>On track</small></td>
+              </tr>
+              <tr>
+                <td><strong>Ben Torres</strong><br><small>Banlic</small></td>
+                <td>University of Cabuyao (PnC)</td>
+                <td>88 → 86 → 85</td>
+                <td>1</td>
+                <td>10 days</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge good">Low</span><br><small>1 requirement pending</small></td>
+              </tr>
+              <tr>
+                <td><strong>Carla Mendoza</strong><br><small>Niugan</small></td>
+                <td>Mapúa Malayan Colleges Laguna</td>
+                <td>90 → 86 → 80</td>
+                <td>2</td>
+                <td>20 days</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge bad">High</span><br><small>Sharp grade drop, 2 missing, 20d inactive</small></td>
+              </tr>
+              <tr>
+                <td><strong>Dante Ramos</strong><br><small>Pulo</small></td>
+                <td>Laguna State Polytechnic University - Los Baños</td>
+                <td>84 → 79 → 75</td>
+                <td>2</td>
+                <td>35 days</td>
+                <td><span class="badge warn">On probation</span></td>
+                <td><span class="badge bad">High</span><br><small>Sharp grade drop, 2 missing, 35d inactive</small></td>
+              </tr>
+              <tr>
+                <td><strong>Juan Dela Cruz</strong><br><small>Banlic</small></td>
+                <td>University of Cabuyao (PnC)</td>
+                <td>89 → 87 → 85</td>
+                <td>1</td>
+                <td>6 days</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge warn">Medium</span><br><small>Declining grades, 1 missing</small></td>
+              </tr>
+              <tr>
+                <td><strong>Elena Bautista</strong><br><small>Sala</small></td>
+                <td>University of the Philippines Los Baños</td>
+                <td>95 → 94 → 95</td>
+                <td>0</td>
+                <td>1 day</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge good">Low</span><br><small>On track</small></td>
+              </tr>
+              <tr>
+                <td><strong>Felix Navarro</strong><br><small>Marinig</small></td>
+                <td>National University (NU) Laguna</td>
+                <td>87 → 87 → 86</td>
+                <td>0</td>
+                <td>16 days</td>
+                <td><span class="badge good">Active</span></td>
+                <td><span class="badge warn">Medium</span><br><small>Declining grades, 16d inactive</small></td>
+              </tr>
+              <tr>
+                <td><strong>Gina Flores</strong><br><small>Gulod</small></td>
+                <td>Polytechnic University of the Philippines - Biñan</td>
+                <td>82 → 78 → 72</td>
+                <td>3</td>
+                <td>42 days</td>
+                <td><span class="badge warn">On probation</span></td>
+                <td><span class="badge bad">High</span><br><small>Sharp grade drop, 3 missing, 42d inactive</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
