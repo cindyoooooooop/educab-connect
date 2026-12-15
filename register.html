@@ -1,96 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register Account | EduCab Connect</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Account — EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="auth-wrap">
-    <div class="auth-card" style="max-width: 520px;">
-      <div class="auth-header">
-        <span class="auth-tag">City of Cabuyao • I.H.E.L.P. Education</span>
-        <div class="brand" style="font-size: 22px;">EduCab Connect</div>
-        <small>Cabuyao Resident Scholarship Registration</small>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <span class="badge">City Government of Cabuyao</span>
+        <h1>EduCab Connect</h1>
+        <p class="subtitle">Scholarship Management &amp; Early-Alert Portal</p>
       </div>
 
       <h2>Register account</h2>
       <p>For Cabuyao City residents enrolled in accredited Laguna institutions.</p>
 
-      <form onsubmit="return false;">
+      <form onsubmit="event.preventDefault(); alert('Account registered! Redirecting to login...'); window.location.href='index.html';">
         <div class="field">
-          <label>Full name</label>
-          <input type="text" placeholder="Last name, First name, Middle initial" disabled>
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Last name, First name, Middle initial" required />
         </div>
 
         <div class="field">
-          <label>Applicant type</label>
-          <select disabled>
-            <option>New applicant</option>
-            <option>Returning scholar</option>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="student@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="barangay">Barangay (Cabuyao City)</label>
+          <select id="barangay" name="barangay" required>
+            <option value="" disabled selected>Select your barangay</option>
+            <option value="Baclaran">Baclaran</option>
+            <option value="Banay-Banay">Banay-Banay</option>
+            <option value="Banlic">Banlic</option>
+            <option value="Bigaa">Bigaa</option>
+            <option value="Butong">Butong</option>
+            <option value="Casile">Casile</option>
+            <option value="Diezmo">Diezmo</option>
+            <option value="Gulod">Gulod</option>
+            <option value="Mamatid">Mamatid</option>
+            <option value="Marinig">Marinig</option>
+            <option value="Niugan">Niugan</option>
+            <option value="Pittland">Pittland</option>
+            <option value="Poblacion Uno">Poblacion Uno</option>
+            <option value="Poblacion Dos">Poblacion Dos</option>
+            <option value="Poblacion Tres">Poblacion Tres</option>
+            <option value="Pulo">Pulo</option>
+            <option value="Sala">Sala</option>
+            <option value="San Isidro">San Isidro</option>
           </select>
         </div>
 
-        <div class="row">
-          <div class="field">
-            <label>Barangay (Cabuyao City)</label>
-            <select disabled>
-              <option>Select barangay...</option>
-              <option>Baclaran</option>
-              <option>Banay-Banay</option>
-              <option>Banlic</option>
-              <option>Bigaa</option>
-              <option>Butong</option>
-              <option>Casile</option>
-              <option>Diezmo</option>
-              <option>Gulod</option>
-              <option>Mamatid</option>
-              <option>Marinig</option>
-              <option>Niugan</option>
-              <option>Pittland</option>
-              <option>Pulo</option>
-              <option>Sala</option>
-              <option>San Isidro</option>
-              <option>Barangay I Poblacion</option>
-              <option>Barangay II Poblacion</option>
-              <option>Barangay III Poblacion</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>School (Laguna)</label>
-            <select disabled>
-              <option>Select school...</option>
-              <option>University of Cabuyao (PnC)</option>
-              <option>Mapúa Malayan Colleges Laguna</option>
-              <option>National University (NU) Laguna</option>
-              <option>Laguna State Polytechnic University - Los Baños</option>
-              <option>Laguna State Polytechnic University - Sta. Cruz</option>
-              <option>University of the Philippines Los Baños</option>
-              <option>Polytechnic University of the Philippines - Biñan</option>
-              <option>Polytechnic University of the Philippines - Sta. Rosa</option>
-              <option>Colegio de San Juan de Letran - Calamba</option>
-              <option>University of Perpetual Help System Laguna - Biñan</option>
-            </select>
-          </div>
+        <div class="field">
+          <label for="school">Accredited Institution</label>
+          <select id="school" name="school" required>
+            <option value="" disabled selected>Select your school</option>
+            <option value="Pamantasan ng Cabuyao (PnC)">Pamantasan ng Cabuyao (PnC)</option>
+            <option value="Mapúa Malayan Colleges Laguna (MMCL)">Mapúa Malayan Colleges Laguna (MMCL)</option>
+            <option value="University of the Philippines Los Baños (UPLB)">University of the Philippines Los Baños (UPLB)</option>
+            <option value="National University Laguna (NU Laguna)">National University Laguna (NU Laguna)</option>
+            <option value="Polytechnic University of the Philippines (PUP Sta. Rosa / Biñan)">Polytechnic University of the Philippines (PUP Sta. Rosa / Biñan)</option>
+            <option value="University of Perpetual Help System Laguna (UPHSL)">University of Perpetual Help System Laguna (UPHSL)</option>
+            <option value="Laguna State Polytechnic University (LSPU)">Laguna State Polytechnic University (LSPU)</option>
+          </select>
         </div>
 
         <div class="field">
-          <label>Email</label>
-          <input type="email" placeholder="name@email.com" disabled>
+          <label for="student-id">Student Number</label>
+          <input type="text" id="student-id" name="student-id" placeholder="e.g., 2023-00123" required />
         </div>
 
         <div class="field">
-          <label>Password</label>
-          <input type="password" placeholder="Create password" disabled>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required />
         </div>
 
-        <button class="btn" type="button" style="width: 100%;" disabled>Register</button>
+        <div class="field">
+          <label for="confirm-password">Confirm password</label>
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;">
+          Create Account
+        </button>
       </form>
 
-      <div class="auth-hint">
-        Already registered? <a href="index.html" style="color: var(--brand-dark); font-weight: 600;">Log in</a>
+      <div class="auth-footer" style="margin-top: 1rem; text-align: center;">
+        <p>Already have an account? <a href="index.html">Back to Login</a></p>
       </div>
     </div>
   </div>
