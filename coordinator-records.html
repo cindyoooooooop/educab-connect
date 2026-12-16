@@ -32,32 +32,24 @@
           <h2>Update Scholar Records</h2>
           <p>Record latest term grades, update grant standing, and log compliance or inactivity metrics.</p>
         </div>
+        <a class="btn ghost small" href="coordinator-progress.html">View progress table</a>
       </div>
 
       <div class="card">
-        <form onsubmit="return false;">
+        <form id="recordForm">
           <div class="field">
             <label for="scholarSelect">Scholar (Cabuyao Resident • Laguna School)</label>
-            <select id="scholarSelect" disabled>
-              <option>Juan Dela Cruz — Banlic • University of Cabuyao (PnC)</option>
-              <option>Ana Lopez — Mamatid • University of Cabuyao (PnC)</option>
-              <option>Ben Torres — Banlic • University of Cabuyao (PnC)</option>
-              <option>Carla Mendoza — Niugan • Mapúa Malayan Colleges Laguna</option>
-              <option>Dante Ramos — Pulo • Laguna State Polytechnic University - Los Baños</option>
-              <option>Elena Bautista — Sala • University of the Philippines Los Baños</option>
-              <option>Felix Navarro — Marinig • National University (NU) Laguna</option>
-              <option>Gina Flores — Gulod • Polytechnic University of the Philippines - Biñan</option>
-            </select>
+            <select id="scholarSelect"></select>
           </div>
 
           <div class="row">
             <div class="field">
               <label for="latestGrade">Latest term grade (%)</label>
-              <input id="latestGrade" type="number" placeholder="e.g. 87" disabled>
+              <input id="latestGrade" type="number" min="50" max="100" step="0.01" required>
             </div>
             <div class="field">
               <label for="grantStatus">Grant status</label>
-              <select id="grantStatus" disabled>
+              <select id="grantStatus">
                 <option>Active</option>
                 <option>On probation</option>
                 <option>Lost grant</option>
@@ -65,24 +57,117 @@
             </div>
             <div class="field">
               <label for="missingReq">Missing requirements</label>
-              <input id="missingReq" type="number" value="1" disabled>
+              <input id="missingReq" type="number" min="0" max="10" required>
             </div>
             <div class="field">
               <label for="daysInactive">Days inactive</label>
-              <input id="daysInactive" type="number" value="6" disabled>
+              <input id="daysInactive" type="number" min="0" max="365" required>
             </div>
           </div>
 
           <div class="field">
             <label for="coordNotes">Coordinator notes</label>
-            <textarea id="coordNotes" rows="2" placeholder="Add verification or academic follow-up remarks..." disabled></textarea>
+            <textarea id="coordNotes" rows="2" placeholder="Add verification or academic follow-up remarks..."></textarea>
           </div>
 
-          <p><small>Recorded grades by term: 89 → 87 → 85</small></p>
-          <button class="btn" type="button" disabled>Save record</button>
+          <p id="gradeHistoryText"><small>Recorded grades by term: —</small></p>
+          <div class="actions">
+            <button class="btn" type="submit">Save record</button>
+          </div>
         </form>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const scholarSelect = document.getElementById('scholarSelect');
+    const latestGradeInput = document.getElementById('latestGrade');
+    const grantStatusSelect = document.getElementById('grantStatus');
+    const missingReqInput = document.getElementById('missingReq');
+    const daysInactiveInput = document.getElementById('daysInactive');
+    const coordNotesInput = document.getElementById('coordNotes');
+    const gradeHistoryText = document.getElementById('gradeHistoryText');
+
+    function populateScholars(selectedId) {
+      const scholars = getScholars();
+      scholarSelect.innerHTML = scholars.map(s =>
+        `<option value="${s.id}">${s.name} (${s.id}) — ${s.barangay} • ${s.school}</option>`
+      ).join('');
+      if (selectedId) scholarSelect.value = selectedId;
+      loadSelectedScholar();
+    }
+
+    function loadSelectedScholar() {
+      const scholars = getScholars();
+      const s = scholars.find(item => item.id === scholarSelect.value) || scholars[0];
+      if (!s) return;
+
+      const lastGrade = s.grades[s.grades.length - 1];
+      latestGradeInput.value = lastGrade;
+      grantStatusSelect.value = s.grant;
+      missingReqInput.value = s.missing;
+      daysInactiveInput.value = s.inactiveDays;
+      coordNotesInput.value = s.note;
+
+      const historyStr = s.grades[0] === 0 ? `Initial: ${lastGrade}` : s.grades.join(' → ');
+      gradeHistoryText.innerHTML = `<small>Recorded grades by term: <strong>${historyStr}</strong> • Current Risk: <strong>${s.risk}</strong></small>`;
+    }
+
+    function evaluateRisk(grades, missing, inactiveDays, grant) {
+      const latest = grades[grades.length - 1];
+      const prev = grades.length > 1 && grades[grades.length - 2] > 0 ? grades[grades.length - 2] : latest;
+      const drop = prev - latest;
+
+      if (grant === 'Lost grant' || grant === 'On probation' || latest < 80 || drop >= 5 || missing >= 2 || inactiveDays >= 20) {
+        return 'High';
+      }
+      if (latest < 85 || drop >= 2 || missing === 1 || inactiveDays >= 14) {
+        return 'Medium';
+      }
+      return 'Low';
+    }
+
+    scholarSelect.addEventListener('change', loadSelectedScholar);
+
+    document.getElementById('recordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = scholarSelect.value;
+      const newGrade = parseFloat(latestGradeInput.value);
+      const newGrant = grantStatusSelect.value;
+      const newMissing = parseInt(missingReqInput.value, 10) || 0;
+      const newInactive = parseInt(daysInactiveInput.value, 10) || 0;
+      const customNote = coordNotesInput.value.trim();
+
+      const scholars = getScholars().map(s => {
+        if (s.id !== id) return s;
+        const updatedGrades = [...s.grades];
+        updatedGrades[updatedGrades.length - 1] = newGrade;
+        const newRisk = evaluateRisk(updatedGrades, newMissing, newInactive, newGrant);
+
+        const autoSignals = [];
+        if (newGrade < 82) autoSignals.push(`Low term grade (${newGrade}%)`);
+        if (newMissing > 0) autoSignals.push(`${newMissing} missing requirement(s)`);
+        if (newInactive >= 14) autoSignals.push(`inactive for ${newInactive} days`);
+
+        const finalNote = customNote || (autoSignals.length ? autoSignals.join(', ') : 'On track');
+        return {
+          ...s,
+          grades: updatedGrades,
+          grant: newGrant,
+          missing: newMissing,
+          inactiveDays: newInactive,
+          risk: newRisk,
+          note: finalNote
+        };
+      });
+
+      saveScholars(scholars);
+      loadSelectedScholar();
+      showToast('Scholar record & early-alert risk updated.');
+    });
+
+    populateScholars();
+  </script>
 </body>
 </html>

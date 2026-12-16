@@ -1,97 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register Account — EduCab Connect</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register Account | EduCab Connect</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div style="min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem 1rem; background: #f4f6f9;">
-  <div style="width: 100%; max-width: 480px; background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
-      <div class="brand-header">
-        <span class="badge">City Government of Cabuyao</span>
-        <h1>EduCab Connect</h1>
-        <p class="subtitle">Scholarship Management &amp; Early-Alert Portal</p>
+  <div class="auth-wrap">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <span class="auth-tag">City of Cabuyao Scholarship Portal</span>
+        <h1>Create Scholar Account</h1>
+        <p style="margin-bottom:0;">For bona fide Cabuyao City residents enrolled in accredited Laguna institutions.</p>
       </div>
 
-      <h2>Register account</h2>
-      <p>For Cabuyao City residents enrolled in accredited Laguna institutions.</p>
+      <div id="regError" class="auth-error"></div>
 
-      <form onsubmit="event.preventDefault(); alert('Account registered! Redirecting to login...'); window.location.href='index.html';">
-        <div class="field">
-          <label for="fullname">Full name</label>
-          <input type="text" id="fullname" name="fullname" placeholder="Last name, First name, Middle initial" required />
+      <form id="registerForm">
+        <div class="row">
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Dela Cruz, Juan M." required>
+          </div>
+          <div class="field">
+            <label for="studentId">Student Number</label>
+            <input type="text" id="studentId" placeholder="e.g., 2023-00418" required>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="student@example.com" required />
+        <div class="row">
+          <div class="field">
+            <label for="barangay">Barangay (Cabuyao City)</label>
+            <select id="barangay" required>
+              <option value="" disabled selected>Select barangay</option>
+              <option>Baclaran</option>
+              <option>Banay-Banay</option>
+              <option>Banlic</option>
+              <option>Bigaa</option>
+              <option>Butong</option>
+              <option>Casile</option>
+              <option>Diezmo</option>
+              <option>Gulod</option>
+              <option>Mamatid</option>
+              <option>Marinig</option>
+              <option>Niugan</option>
+              <option>Pittland</option>
+              <option>Pulo</option>
+              <option>Sala</option>
+              <option>San Isidro</option>
+              <option>Barangay I Poblacion</option>
+              <option>Barangay II Poblacion</option>
+              <option>Barangay III Poblacion</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="school">Accredited Institution (Laguna)</label>
+            <select id="school" required>
+              <option value="" disabled selected>Select school</option>
+              <option>University of Cabuyao (PnC)</option>
+              <option>Mapúa Malayan Colleges Laguna</option>
+              <option>National University (NU) Laguna</option>
+              <option>Laguna State Polytechnic University - Los Baños</option>
+              <option>Laguna State Polytechnic University - Sta. Cruz</option>
+              <option>University of the Philippines Los Baños</option>
+              <option>Polytechnic University of the Philippines - Biñan</option>
+              <option>Polytechnic University of the Philippines - Sta. Rosa</option>
+              <option>Colegio de San Juan de Letran - Calamba</option>
+              <option>University of Perpetual Help System Laguna - Biñan</option>
+            </select>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="barangay">Barangay (Cabuyao City)</label>
-          <select id="barangay" name="barangay" required>
-            <option value="" disabled selected>Select your barangay</option>
-            <option value="Baclaran">Baclaran</option>
-            <option value="Banay-Banay">Banay-Banay</option>
-            <option value="Banlic">Banlic</option>
-            <option value="Bigaa">Bigaa</option>
-            <option value="Butong">Butong</option>
-            <option value="Casile">Casile</option>
-            <option value="Diezmo">Diezmo</option>
-            <option value="Gulod">Gulod</option>
-            <option value="Mamatid">Mamatid</option>
-            <option value="Marinig">Marinig</option>
-            <option value="Niugan">Niugan</option>
-            <option value="Pittland">Pittland</option>
-            <option value="Poblacion Uno">Poblacion Uno</option>
-            <option value="Poblacion Dos">Poblacion Dos</option>
-            <option value="Poblacion Tres">Poblacion Tres</option>
-            <option value="Pulo">Pulo</option>
-            <option value="Sala">Sala</option>
-            <option value="San Isidro">San Isidro</option>
-          </select>
+        <div class="row">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="juan.delacruz@student.edu.ph" required>
+          </div>
+          <div class="field">
+            <label for="initialGwa">Latest General Average (%)</label>
+            <input type="number" id="initialGwa" min="70" max="100" step="0.01" placeholder="e.g., 91.50" required>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="school">Accredited Institution</label>
-          <select id="school" name="school" required>
-            <option value="" disabled selected>Select your school</option>
-            <option value="Pamantasan ng Cabuyao (PnC)">Pamantasan ng Cabuyao (PnC)</option>
-            <option value="Mapúa Malayan Colleges Laguna (MMCL)">Mapúa Malayan Colleges Laguna (MMCL)</option>
-            <option value="University of the Philippines Los Baños (UPLB)">University of the Philippines Los Baños (UPLB)</option>
-            <option value="National University Laguna (NU Laguna)">National University Laguna (NU Laguna)</option>
-            <option value="Polytechnic University of the Philippines (PUP Sta. Rosa / Biñan)">Polytechnic University of the Philippines (PUP Sta. Rosa / Biñan)</option>
-            <option value="University of Perpetual Help System Laguna (UPHSL)">University of Perpetual Help System Laguna (UPHSL)</option>
-            <option value="Laguna State Polytechnic University (LSPU)">Laguna State Polytechnic University (LSPU)</option>
-          </select>
+        <div class="row">
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" minlength="6" placeholder="At least 6 characters" required>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" minlength="6" placeholder="Re-enter password" required>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="student-id">Student Number</label>
-          <input type="text" id="student-id" name="student-id" placeholder="e.g., 2023-00123" required />
-        </div>
-
-        <div class="field">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" placeholder="Create a password" required />
-        </div>
-
-        <div class="field">
-          <label for="confirm-password">Confirm password</label>
-          <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required />
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;">
-          Create Account
-        </button>
+        <button class="btn" type="submit" style="width:100%; margin-top:4px;">Register Scholar Account</button>
       </form>
 
-      <div class="auth-footer" style="margin-top: 1rem; text-align: center;">
-        <p>Already have an account? <a href="index.html">Back to Login</a></p>
+      <div class="auth-hint" style="text-align:center;">
+        Already registered? <a href="index.html">Sign in to EduCab Connect</a>
       </div>
     </div>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const err = document.getElementById('regError');
+      err.classList.remove('show');
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        err.textContent = 'Passwords do not match. Please check and try again.';
+        err.classList.add('show');
+        return;
+      }
+
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        studentId: document.getElementById('studentId').value.trim(),
+        barangay: document.getElementById('barangay').value,
+        school: document.getElementById('school').value,
+        email: document.getElementById('email').value.trim(),
+        initialGwa: parseFloat(document.getElementById('initialGwa').value) || 90,
+        password
+      };
+
+      const res = registerScholarAccount(payload);
+      if (!res.ok) {
+        err.textContent = res.message;
+        err.classList.add('show');
+        return;
+      }
+
+      localStorage.setItem('educab_last_registered', payload.email);
+      alert(`Registration successful for ${payload.fullName}!\nYour record is now synced with the Cabuyao Scholarship Portal.`);
+      window.location.href = 'index.html';
+    });
+  </script>
 </body>
 </html>

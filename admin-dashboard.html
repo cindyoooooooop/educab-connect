@@ -32,17 +32,17 @@
           <h2>Data Analytics &amp; Early-Alert Dashboard</h2>
           <p>Program health, retention signals, and risk indicators for Cabuyeño scholars across Laguna institutions.</p>
         </div>
-        <button class="btn ghost small" type="button" disabled>Run at-risk analysis</button>
+        <button id="runAnalysisBtn" class="btn small" type="button">Run at-risk analysis</button>
       </div>
 
-      <div class="notice">
+      <div id="engineBanner" class="notice">
         <strong>Early-Alert Rule Engine:</strong> Evaluates term grade shifts, missing renewal/registration files, and portal inactivity. Last evaluated: A.Y. 2026–2027 (1st Semester).
       </div>
 
       <div class="grid">
         <div class="stat">
           <div class="label">Total Active Scholars</div>
-          <div class="value">10,284</div>
+          <div class="value" id="kpiTotal">10,284</div>
           <div class="meta">Across 18 Cabuyao barangays</div>
         </div>
         <div class="stat">
@@ -52,12 +52,12 @@
         </div>
         <div class="stat warn">
           <div class="label">Medium Risk</div>
-          <div class="value">824</div>
+          <div class="value" id="kpiMed">824</div>
           <div class="meta">8.0% • Needs monitoring</div>
         </div>
         <div class="stat bad">
           <div class="label">High Risk</div>
-          <div class="value">324</div>
+          <div class="value" id="kpiHigh">324</div>
           <div class="meta">3.2% • Priority intervention</div>
         </div>
       </div>
@@ -177,47 +177,49 @@
                 <th>Detected Signals</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Carla Mendoza</strong><br><small>EC-S-00412</small></td>
-                <td>Niugan</td>
-                <td>Mapúa Malayan Colleges Laguna</td>
-                <td><span class="badge bad">High</span></td>
-                <td>Sharp grade drop (90 → 86 → 80), 2 missing requirements, inactive for 20 days</td>
-              </tr>
-              <tr>
-                <td><strong>Dante Ramos</strong><br><small>EC-S-00519</small></td>
-                <td>Pulo</td>
-                <td>Laguna State Polytechnic University - Los Baños</td>
-                <td><span class="badge bad">High</span></td>
-                <td>Grade decline (84 → 79 → 75), 2 missing requirements, inactive for 35 days</td>
-              </tr>
-              <tr>
-                <td><strong>Gina Flores</strong><br><small>EC-S-00688</small></td>
-                <td>Gulod</td>
-                <td>Polytechnic University of the Philippines - Biñan</td>
-                <td><span class="badge bad">High</span></td>
-                <td>Sharp grade drop (82 → 78 → 72), 3 missing requirements, inactive for 42 days</td>
-              </tr>
-              <tr>
-                <td><strong>Juan Dela Cruz</strong><br><small>EC-S-00731</small></td>
-                <td>Banlic</td>
-                <td>University of Cabuyao (PnC)</td>
-                <td><span class="badge warn">Medium</span></td>
-                <td>Gradual grade decline (89 → 87 → 85), 1 renewal document pending</td>
-              </tr>
-              <tr>
-                <td><strong>Felix Navarro</strong><br><small>EC-S-00804</small></td>
-                <td>Marinig</td>
-                <td>National University (NU) Laguna</td>
-                <td><span class="badge warn">Medium</span></td>
-                <td>Slight grade dip (87 → 87 → 86), inactive for 16 days</td>
-              </tr>
-            </tbody>
+            <tbody id="priorityTableBody"></tbody>
           </table>
         </div>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderDashboard() {
+      const scholars = getScholars();
+      const extraCount = Math.max(0, scholars.length - 8);
+      document.getElementById('kpiTotal').textContent = (10284 + extraCount).toLocaleString();
+
+      const flagged = scholars.filter(s => s.risk === 'High' || s.risk === 'Medium');
+      const tbody = document.getElementById('priorityTableBody');
+      tbody.innerHTML = flagged.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong><br><small>${s.id}</small></td>
+          <td>${s.barangay}</td>
+          <td>${s.school}</td>
+          <td>${riskBadge(s.risk)}</td>
+          <td>${s.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('runAnalysisBtn').addEventListener('click', function() {
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = 'Analyzing cohort...';
+      setTimeout(() => {
+        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('engineBanner').innerHTML =
+          `<strong>Early-Alert Rule Engine:</strong> Evaluated ${document.getElementById('kpiTotal').textContent} active scholar records across 18 Cabuyao barangays. Re-verified at <strong>${now}</strong>.`;
+        renderDashboard();
+        btn.disabled = false;
+        btn.textContent = 'Run at-risk analysis';
+        showToast('At-risk rule engine completed successfully.');
+      }, 450);
+    });
+
+    renderDashboard();
+  </script>
 </body>
 </html>

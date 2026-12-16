@@ -34,22 +34,23 @@
           <h2>Monitor Application Status</h2>
           <p>Track document verification progress and coordinator evaluation updates.</p>
         </div>
+        <a class="btn small" href="applicant-registration.html">Upload / update files</a>
       </div>
 
       <div class="grid">
         <div class="stat warn">
           <div class="label">Current Status</div>
-          <div class="value" style="font-size: 20px; margin-top: 4px;"><span class="badge warn">Under review</span></div>
+          <div class="value" id="statusBadgeWrap" style="font-size: 20px; margin-top: 4px;"><span class="badge warn">Under review</span></div>
           <div class="meta">Ref: EC-2026-00128</div>
         </div>
         <div class="stat">
           <div class="label">Submitted</div>
-          <div class="value">2 / 4</div>
+          <div class="value" id="submittedCount">2 / 4</div>
           <div class="meta">Requirements uploaded</div>
         </div>
         <div class="stat">
           <div class="label">Verified</div>
-          <div class="value">1 / 4</div>
+          <div class="value" id="verifiedCount">1 / 4</div>
           <div class="meta">Confirmed by coordinator</div>
         </div>
       </div>
@@ -74,23 +75,55 @@
               <th>Coordinator Note</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Certificate of Registration</td>
-              <td>cor_2026_1st.pdf</td>
-              <td><span class="badge good">Verified</span></td>
-              <td>Matches enrolled Laguna institution record</td>
-            </tr>
-            <tr>
-              <td>Academic Record / Grades</td>
-              <td>grades_record.pdf</td>
-              <td><span class="badge warn">Pending</span></td>
-              <td>Awaiting coordinator verification</td>
-            </tr>
-          </tbody>
+          <tbody id="statusDocsBody"></tbody>
         </table>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const REG_DOCS_KEY = 'educab_reg_docs_v1';
+    const DEFAULT_REG_DOCS = [
+      { id: 'cor', name: 'Certificate of Registration (COR)', file: 'cor_2026_1st.pdf', status: 'Verified', note: 'Matches enrolled Laguna institution record' },
+      { id: 'grades', name: 'Academic Record / Grades', file: 'grades_record.pdf', status: 'Pending review', note: 'Awaiting coordinator verification' },
+      { id: 'brgy', name: 'Barangay Certificate of Residency (Cabuyao)', file: '', status: 'Not submitted', note: 'Required proof of Cabuyao residency' },
+      { id: 'validid', name: 'Valid School or Government ID', file: '', status: 'Not submitted', note: 'Front and back copy required' }
+    ];
+
+    function renderStatus() {
+      const saved = localStorage.getItem(REG_DOCS_KEY);
+      const docs = saved ? JSON.parse(saved) : DEFAULT_REG_DOCS;
+
+      const uploaded = docs.filter(d => Boolean(d.file));
+      const verified = docs.filter(d => d.status === 'Verified');
+
+      document.getElementById('submittedCount').textContent = `${uploaded.length} / ${docs.length}`;
+      document.getElementById('verifiedCount').textContent = `${verified.length} / ${docs.length}`;
+
+      const badgeWrap = document.getElementById('statusBadgeWrap');
+      if (verified.length === docs.length) {
+        badgeWrap.innerHTML = '<span class="badge good">Verified &amp; Ready</span>';
+      } else if (uploaded.length === 0) {
+        badgeWrap.innerHTML = '<span class="badge plain">Awaiting uploads</span>';
+      } else {
+        badgeWrap.innerHTML = '<span class="badge warn">Under review</span>';
+      }
+
+      document.getElementById('statusDocsBody').innerHTML = uploaded.map(d => {
+        const badgeClass = d.status === 'Verified' ? 'good' : (d.status === 'Pending review' ? 'warn' : 'plain');
+        return `
+          <tr>
+            <td><strong>${d.name}</strong></td>
+            <td>${d.file}</td>
+            <td><span class="badge ${badgeClass}">${d.status}</span></td>
+            <td>${d.note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    renderStatus();
+  </script>
 </body>
 </html>

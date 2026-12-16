@@ -32,17 +32,18 @@
           <h2>Verify Documents</h2>
           <p>Review submitted registration and renewal files from applicants and scholars.</p>
         </div>
+        <small id="verifyCount" style="align-self:center; font-weight:600;"></small>
       </div>
 
       <div class="filters">
-        <select disabled>
-          <option>Pending review</option>
-          <option>All documents</option>
-          <option>Verified</option>
-          <option>Rejected</option>
+        <select id="statusFilter">
+          <option value="Pending">Pending review</option>
+          <option value="">All documents</option>
+          <option value="Verified">Verified</option>
+          <option value="Rejected">Rejected</option>
         </select>
-        <select disabled>
-          <option>All Cabuyao barangays</option>
+        <select id="brgyFilter">
+          <option value="">All Cabuyao barangays</option>
           <option>Baclaran</option>
           <option>Banay-Banay</option>
           <option>Banlic</option>
@@ -77,59 +78,93 @@
               <th>Action</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Maria Santos</strong></td>
-              <td>Mamatid • University of Cabuyao (PnC)</td>
-              <td>Academic Record / Report Card</td>
-              <td>Registration</td>
-              <td>report_card.pdf</td>
-              <td><span class="badge warn">Pending</span></td>
-              <td class="actions">
-                <button class="btn good small" type="button" disabled>Verify</button>
-                <button class="btn bad small" type="button" disabled>Reject</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Liza Cruz</strong></td>
-              <td>Banay-Banay • NU Laguna</td>
-              <td>Valid ID</td>
-              <td>Registration</td>
-              <td>id_liza.jpg</td>
-              <td><span class="badge warn">Pending</span></td>
-              <td class="actions">
-                <button class="btn good small" type="button" disabled>Verify</button>
-                <button class="btn bad small" type="button" disabled>Reject</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Mark Aquino</strong></td>
-              <td>Pulo • LSPU - Los Baños</td>
-              <td>Barangay Certificate</td>
-              <td>Registration</td>
-              <td>barangay_cert.pdf</td>
-              <td><span class="badge warn">Pending</span></td>
-              <td class="actions">
-                <button class="btn good small" type="button" disabled>Verify</button>
-                <button class="btn bad small" type="button" disabled>Reject</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Juan Dela Cruz</strong></td>
-              <td>Banlic • University of Cabuyao (PnC)</td>
-              <td>Latest Term Grades</td>
-              <td>Renewal</td>
-              <td>grades_jdc.jpg</td>
-              <td><span class="badge bad">Rejected</span><br><small>Name on document does not match account.</small></td>
-              <td class="actions">
-                <button class="btn good small" type="button" disabled>Verify</button>
-                <button class="btn bad small" type="button" disabled>Reject</button>
-              </td>
-            </tr>
-          </tbody>
+          <tbody id="verifyTableBody"></tbody>
         </table>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const VERIFY_KEY = 'educab_verify_queue_v1';
+    const DEFAULT_QUEUE = [
+      { id: 'v1', name: 'Maria Santos', barangay: 'Mamatid', school: 'University of Cabuyao (PnC)', doc: 'Academic Record / Report Card', type: 'Registration', file: 'report_card.pdf', status: 'Pending', remark: '' },
+      { id: 'v2', name: 'Liza Cruz', barangay: 'Banay-Banay', school: 'National University (NU) Laguna', doc: 'Valid ID', type: 'Registration', file: 'id_liza.jpg', status: 'Pending', remark: '' },
+      { id: 'v3', name: 'Mark Aquino', barangay: 'Pulo', school: 'Laguna State Polytechnic University - Los Baños', doc: 'Barangay Certificate', type: 'Registration', file: 'barangay_cert.pdf', status: 'Pending', remark: '' },
+      { id: 'v4', name: 'Juan Dela Cruz', barangay: 'Banlic', school: 'University of Cabuyao (PnC)', doc: 'Latest Term Grades', type: 'Renewal', file: 'grades_jdc.jpg', status: 'Rejected', remark: 'Name on document does not match account.' }
+    ];
+
+    function getQueue() {
+      const saved = localStorage.getItem(VERIFY_KEY);
+      if (!saved) {
+        localStorage.setItem(VERIFY_KEY, JSON.stringify(DEFAULT_QUEUE));
+        return [...DEFAULT_QUEUE];
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveQueue(list) {
+      localStorage.setItem(VERIFY_KEY, JSON.stringify(list));
+    }
+
+    const statusFilter = document.getElementById('statusFilter');
+    const brgyFilter = document.getElementById('brgyFilter');
+
+    function renderVerifyTable() {
+      const st = statusFilter.value;
+      const brgy = brgyFilter.value;
+
+      const filtered = getQueue().filter(item =>
+        (!st || item.status === st) &&
+        (!brgy || item.barangay === brgy)
+      );
+
+      document.getElementById('verifyCount').textContent = `Showing ${filtered.length} submission(s)`;
+
+      const tbody = document.getElementById('verifyTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">No document submissions match the selected filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const badgeClass = item.status === 'Verified' ? 'good' : (item.status === 'Rejected' ? 'bad' : 'warn');
+        const remarkHtml = item.remark ? `<br><small>${item.remark}</small>` : '';
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.barangay} • ${item.school}</td>
+            <td>${item.doc}</td>
+            <td>${item.type}</td>
+            <td>${item.file}</td>
+            <td><span class="badge ${badgeClass}">${item.status}</span>${remarkHtml}</td>
+            <td class="actions">
+              <button class="btn good small" type="button" onclick="updateDocStatus('${item.id}', 'Verified')">Verify</button>
+              <button class="btn bad small" type="button" onclick="updateDocStatus('${item.id}', 'Rejected')">Reject</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.updateDocStatus = function(id, newStatus) {
+      let remark = '';
+      if (newStatus === 'Rejected') {
+        const input = prompt('Enter reason for rejection (shown to applicant):', 'Document image is blurry or incomplete.');
+        if (input === null) return;
+        remark = input.trim();
+      }
+      const updated = getQueue().map(item =>
+        item.id === id ? { ...item, status: newStatus, remark } : item
+      );
+      saveQueue(updated);
+      renderVerifyTable();
+      showToast(`Document marked as ${newStatus}.`);
+    };
+
+    statusFilter.addEventListener('change', renderVerifyTable);
+    brgyFilter.addEventListener('change', renderVerifyTable);
+    renderVerifyTable();
+  </script>
 </body>
 </html>

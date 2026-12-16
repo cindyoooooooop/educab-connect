@@ -36,27 +36,52 @@
         </div>
       </div>
 
-      <div class="alert bad">
-        <strong>Re-upload Required: Latest Term Grades</strong>
-        Uploaded file was unclear or incomplete. Please upload a legible copy for coordinator review.
-      </div>
-      <div class="alert">
-        <strong>Renewal Deadline Reminder</strong>
-        Complete all renewal requirements before the semester submission cutoff.
-      </div>
-      <div class="alert">
-        <strong>Pending Requirement: Barangay Certificate</strong>
-        Submit your Cabuyao residency certificate to complete your application checklist.
-      </div>
-      <div class="alert">
-        <strong>Academic Standing Notice: Medium Risk</strong>
-        A downward trend in term grades was flagged. Reach out to your scholarship coordinator for guidance.
-      </div>
-      <div class="alert good">
-        <strong>Certificate of Registration Verified</strong>
-        Your COR was reviewed and approved by a scholarship coordinator.
-      </div>
+      <div id="alertsList"></div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const REN_DOCS_KEY = 'educab_ren_docs_v1';
+
+    function renderAlerts() {
+      const savedRen = localStorage.getItem(REN_DOCS_KEY);
+      const renDocs = savedRen ? JSON.parse(savedRen) : [];
+      const gradesDoc = renDocs.find(d => d.id === 'ren_grades');
+      const needsReupload = !gradesDoc || gradesDoc.status === 'Needs re-upload';
+
+      const gradeAlert = needsReupload
+        ? `<div class="alert bad">
+             <strong>Re-upload Required: Latest Term Grades</strong>
+             Uploaded file (${gradesDoc ? gradesDoc.file : 'grades_prev_term.jpg'}) was unclear or incomplete. Go to <a href="applicant-renewal.html">Submit renewal requirements</a> to upload a legible copy for coordinator review.
+           </div>`
+        : `<div class="alert good">
+             <strong>Latest Term Grades Submitted (${gradesDoc.file})</strong>
+             Your updated grade file is now <strong>${gradesDoc.status}</strong> by the scholarship coordinator.
+           </div>`;
+
+      document.getElementById('alertsList').innerHTML = `
+        ${gradeAlert}
+        <div class="alert">
+          <strong>Renewal Deadline Reminder</strong>
+          Complete all renewal requirements before the semester submission cutoff.
+        </div>
+        <div class="alert">
+          <strong>Pending Requirement: Barangay Certificate</strong>
+          Submit your Cabuyao residency certificate to complete your application checklist.
+        </div>
+        <div class="alert">
+          <strong>Academic Standing Notice: Medium Risk</strong>
+          A downward trend in term grades was flagged. Reach out to your scholarship coordinator for guidance.
+        </div>
+        <div class="alert good">
+          <strong>Certificate of Registration Verified</strong>
+          Your COR was reviewed and approved by a scholarship coordinator.
+        </div>
+      `;
+    }
+
+    renderAlerts();
+  </script>
 </body>
 </html>

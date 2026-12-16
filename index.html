@@ -45,13 +45,21 @@
         <button class="btn" type="submit" style="width: 100%;">Log in</button>
       </form>
 
-      <div class="auth-hint">
-        New here? <a href="register.html" style="color: var(--brand-dark); font-weight: 600;">Register account</a>
+      <div class="auth-hint" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span>New here? <a href="register.html" style="color: var(--brand-dark); font-weight: 600;">Register account</a></span>
+        <button id="resetDemoBtn" type="button" class="btn ghost small">Reset demo data</button>
       </div>
     </div>
   </div>
 
+  <script src="js/app.js"></script>
   <script>
+    const lastReg = localStorage.getItem('educab_last_registered');
+    if (lastReg) {
+      document.getElementById('loginEmail').value = lastReg;
+      document.getElementById('roleSelect').value = 'applicant-eligibility.html';
+    }
+
     document.getElementById('loginForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const target = document.getElementById('roleSelect').value;
@@ -60,11 +68,33 @@
       const errorEl = document.getElementById('loginError');
 
       if (!target || !email || !pass) {
+        errorEl.textContent = 'Please enter your email/ID, password, and select a role.';
         errorEl.classList.add('show');
         return;
       }
+
+      const users = JSON.parse(localStorage.getItem('educab_users_v1') || '[]');
+      const matchedUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (matchedUser && matchedUser.password !== pass) {
+        errorEl.textContent = 'Incorrect password for this registered email.';
+        errorEl.classList.add('show');
+        return;
+      }
+
       errorEl.classList.remove('show');
+      localStorage.setItem('educab_current_user', email);
       window.location.href = target;
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', function () {
+      localStorage.removeItem('educab_scholars_v1');
+      localStorage.removeItem('educab_users_v1');
+      localStorage.removeItem('educab_reg_docs_v1');
+      localStorage.removeItem('educab_ren_docs_v1');
+      localStorage.removeItem('educab_verify_queue_v1');
+      localStorage.removeItem('educab_last_registered');
+      document.getElementById('loginEmail').value = '';
+      showToast('All demo data reset to default.');
     });
   </script>
 </body>

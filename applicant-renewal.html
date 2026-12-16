@@ -34,11 +34,14 @@
           <h2>Submit Renewal Requirements</h2>
           <p>Update your semester enrollment proof, grades, and renewal documents to maintain scholarship standing.</p>
         </div>
+        <a class="btn ghost small" href="applicant-alerts.html">Check alert notices</a>
       </div>
 
       <div class="notice">
-        Submit complete renewal files before the term cutoff to avoid early-alert flags. Actions are non-functional in this prototype.
+        Submit complete renewal files before the term cutoff to avoid early-alert flags. Re-uploading flagged documents immediately updates your standing.
       </div>
+
+      <input type="file" id="hiddenRenPicker" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
 
       <div class="card table-wrap">
         <table>
@@ -50,29 +53,77 @@
               <th>Action</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Updated Certificate of Registration</td>
-              <td>cor_1st_26_27.pdf</td>
-              <td><span class="badge good">Verified</span></td>
-              <td><button class="btn small ghost" type="button" disabled>Replace</button></td>
-            </tr>
-            <tr>
-              <td>Latest Term Grades</td>
-              <td>grades_prev_term.jpg</td>
-              <td><span class="badge bad">Needs re-upload</span></td>
-              <td><button class="btn small ghost" type="button" disabled>Re-upload</button></td>
-            </tr>
-            <tr>
-              <td>Renewal Form / Residency Proof</td>
-              <td><small>No file attached</small></td>
-              <td><span class="badge plain">Not submitted</span></td>
-              <td><button class="btn small" type="button" disabled>Upload</button></td>
-            </tr>
-          </tbody>
+          <tbody id="renDocsBody"></tbody>
         </table>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const REN_DOCS_KEY = 'educab_ren_docs_v1';
+    const DEFAULT_REN_DOCS = [
+      { id: 'ren_cor', name: 'Updated Certificate of Registration', file: 'cor_1st_26_27.pdf', status: 'Verified' },
+      { id: 'ren_grades', name: 'Latest Term Grades', file: 'grades_prev_term.jpg', status: 'Needs re-upload' },
+      { id: 'ren_form', name: 'Renewal Form / Residency Proof', file: '', status: 'Not submitted' }
+    ];
+
+    function getRenDocs() {
+      const saved = localStorage.getItem(REN_DOCS_KEY);
+      if (!saved) {
+        localStorage.setItem(REN_DOCS_KEY, JSON.stringify(DEFAULT_REN_DOCS));
+        return [...DEFAULT_REN_DOCS];
+      }
+      return JSON.parse(saved);
+    }
+
+    function renBadge(status) {
+      if (status === 'Verified') return '<span class="badge good">Verified</span>';
+      if (status === 'Needs re-upload') return '<span class="badge bad">Needs re-upload</span>';
+      if (status === 'Pending review') return '<span class="badge warn">Pending review</span>';
+      return '<span class="badge plain">Not submitted</span>';
+    }
+
+    let activeRenId = null;
+    const renPicker = document.getElementById('hiddenRenPicker');
+
+    function renderRenDocs() {
+      const docs = getRenDocs();
+      document.getElementById('renDocsBody').innerHTML = docs.map(d => {
+        const btnLabel = d.status === 'Needs re-upload' ? 'Re-upload' : (d.file ? 'Replace' : 'Upload');
+        const btnClass = d.status === 'Needs re-upload' ? 'btn small bad' : (d.file ? 'btn small ghost' : 'btn small');
+        return `
+          <tr>
+            <td><strong>${d.name}</strong></td>
+            <td>${d.file ? d.file : '<small>No file attached</small>'}</td>
+            <td>${renBadge(d.status)}</td>
+            <td>
+              <button class="${btnClass}" type="button" onclick="triggerRenUpload('${d.id}')">${btnLabel}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.triggerRenUpload = function(id) {
+      activeRenId = id;
+      renPicker.value = '';
+      renPicker.click();
+    };
+
+    renPicker.addEventListener('change', function() {
+      if (!this.files || !this.files[0] || !activeRenId) return;
+      const fileName = this.files[0].name;
+      const docs = getRenDocs().map(d => d.id === activeRenId
+        ? { ...d, file: fileName, status: 'Pending review' }
+        : d
+      );
+      localStorage.setItem(REN_DOCS_KEY, JSON.stringify(docs));
+      renderRenDocs();
+      showToast(`Submitted "${fileName}" for renewal verification.`);
+    });
+
+    renderRenDocs();
+  </script>
 </body>
 </html>

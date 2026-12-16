@@ -37,61 +37,93 @@
       </div>
 
       <div class="card">
-        <div class="row">
-          <div class="field">
-            <label>Resident of Cabuyao City?</label>
-            <select disabled>
-              <option>Yes — Cabuyao resident</option>
-              <option>No</option>
-            </select>
+        <form id="eligibilityForm">
+          <div class="row">
+            <div class="field">
+              <label for="isResident">Resident of Cabuyao City?</label>
+              <select id="isResident" required>
+                <option value="yes" selected>Yes — Cabuyao resident</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eligBrgy">Barangay in Cabuyao</label>
+              <select id="eligBrgy">
+                <option value="">Select barangay...</option>
+                <option>Baclaran</option>
+                <option>Banay-Banay</option>
+                <option>Banlic</option>
+                <option>Bigaa</option>
+                <option>Butong</option>
+                <option>Casile</option>
+                <option>Diezmo</option>
+                <option>Gulod</option>
+                <option>Mamatid</option>
+                <option>Marinig</option>
+                <option>Niugan</option>
+                <option>Pittland</option>
+                <option>Pulo</option>
+                <option>Sala</option>
+                <option>San Isidro</option>
+                <option>Barangay I Poblacion</option>
+                <option>Barangay II Poblacion</option>
+                <option>Barangay III Poblacion</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eligSchool">School in Laguna</label>
+              <select id="eligSchool">
+                <option value="">Select accredited school...</option>
+                <option selected>University of Cabuyao (PnC)</option>
+                <option>Mapúa Malayan Colleges Laguna</option>
+                <option>National University (NU) Laguna</option>
+                <option>Laguna State Polytechnic University - Los Baños</option>
+                <option>Laguna State Polytechnic University - Sta. Cruz</option>
+                <option>University of the Philippines Los Baños</option>
+                <option>Polytechnic University of the Philippines - Biñan</option>
+                <option>Polytechnic University of the Philippines - Sta. Rosa</option>
+                <option>Colegio de San Juan de Letran - Calamba</option>
+                <option>University of Perpetual Help System Laguna - Biñan</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label>Barangay in Cabuyao</label>
-            <select disabled>
-              <option>Select barangay...</option>
-              <option>Baclaran</option>
-              <option>Banay-Banay</option>
-              <option>Banlic</option>
-              <option>Bigaa</option>
-              <option>Butong</option>
-              <option>Casile</option>
-              <option>Diezmo</option>
-              <option>Gulod</option>
-              <option>Mamatid</option>
-              <option>Marinig</option>
-              <option>Niugan</option>
-              <option>Pittland</option>
-              <option>Pulo</option>
-              <option>Sala</option>
-              <option>San Isidro</option>
-              <option>Barangay I Poblacion</option>
-              <option>Barangay II Poblacion</option>
-              <option>Barangay III Poblacion</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>School in Laguna</label>
-            <select disabled>
-              <option>University of Cabuyao (PnC)</option>
-              <option>Mapúa Malayan Colleges Laguna</option>
-              <option>National University (NU) Laguna</option>
-              <option>Laguna State Polytechnic University - Los Baños</option>
-              <option>Laguna State Polytechnic University - Sta. Cruz</option>
-              <option>University of the Philippines Los Baños</option>
-              <option>Polytechnic University of the Philippines - Biñan</option>
-              <option>Polytechnic University of the Philippines - Sta. Rosa</option>
-              <option>Colegio de San Juan de Letran - Calamba</option>
-              <option>University of Perpetual Help System Laguna - Biñan</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn" type="button" disabled>Check eligibility</button>
-        <div class="result good">
+          <button class="btn" type="submit">Check eligibility</button>
+        </form>
+
+        <div id="eligResult" class="result good">
           <strong>Basic criteria preview: Eligible for initial screening.</strong><br>
-          Proceed to submit your registration requirements and supporting residency/school documents.
+          Proceed to <a href="applicant-registration.html">Submit registration requirements</a> and attach your residency/school documents.
         </div>
       </div>
     </main>
   </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('eligibilityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const res = document.getElementById('isResident').value;
+      const brgy = document.getElementById('eligBrgy').value;
+      const school = document.getElementById('eligSchool').value;
+      const box = document.getElementById('eligResult');
+
+      if (res === 'no') {
+        box.className = 'result auth-error show';
+        box.innerHTML = '<strong>Not eligible:</strong> Applicant must be a bona fide resident of Cabuyao City.';
+        showToast('Eligibility check: Not eligible (non-resident).');
+        return;
+      }
+      if (!brgy || !school) {
+        box.className = 'result auth-error show';
+        box.innerHTML = '<strong>Incomplete criteria:</strong> Please select both your Cabuyao barangay and accredited Laguna institution.';
+        showToast('Please complete barangay and school selection.');
+        return;
+      }
+
+      box.className = 'result good';
+      box.innerHTML = `<strong>Eligible for initial screening (${brgy} • ${school}).</strong><br>You may now proceed to <a href="applicant-registration.html">Submit registration requirements</a>.`;
+      showToast('Eligibility verified for initial screening.');
+    });
+  </script>
 </body>
 </html>
